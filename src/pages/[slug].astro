@@ -19,6 +19,14 @@ interface Props {
 }
 
 const { preset } = Astro.props;
+const prioritySpecs: Record<string, { photo: string; signature: string }> = {
+  jee: { photo: 'Passport-style. The bulletin does not give fixed pixels.', signature: 'The bulletin does not give fixed pixels.' },
+  upsc: { photo: 'Save as photo.jpg. The upload guide does not give fixed pixels.', signature: '350–500 px on each side. Save as signature.jpg.' },
+  'ibps-po': { photo: '200 × 230 px preferred.', signature: '140 × 60 px preferred.' }
+};
+const uploadSpec = prioritySpecs[preset.slug];
+const photoSlot = preset.slots.find(slot => slot.id === 'photo');
+const signatureSlot = preset.slots.find(slot => slot.id === 'signature');
 
 // Determine declaration text if applicable
 let declarationData: { title: string; text: string; instructions: string[] } | null = null;
@@ -58,7 +66,7 @@ const faqSchema = {
 <BaseLayout
   title={preset.metaTitle}
   description={preset.metaDescription}
-  canonicalSlug={preset.slug}
+  canonicalSlug={uploadSpec ? preset.slug + '/' : preset.slug}
   examName={preset.shortTitle}
   category={preset.categoryLabel}
   jsonLd={[faqSchema]}
@@ -97,12 +105,37 @@ const faqSchema = {
             rel="noopener noreferrer"
             class="text-xs font-mono font-bold text-black hover:underline flex items-center gap-1"
           >
-            <span>Official Portal Notice</span>
+            <span>{uploadSpec ? preset.authority : "Official Portal Notice"}</span>
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
           </a>
         </div>
       </div>
     </section>
+
+    {preset.slug === 'ibps' && (
+      <p class="max-w-6xl mx-auto px-4 sm:px-6 mb-6 text-sm">
+        Applying for PO/MT? <a class="underline font-semibold" href="/ibps-po/">See the IBPS PO photo and signature requirements</a>.
+      </p>
+    )}
+
+    {uploadSpec && photoSlot && signatureSlot && (
+      <section class="max-w-6xl mx-auto px-4 sm:px-6 mb-6" aria-labelledby="upload-limits">
+        <div class="bg-[#f7f7f5] rounded-xl p-4 sm:p-6">
+          <h2 id="upload-limits" class="text-lg font-bold text-black">Photo and signature upload limits</h2>
+          <dl class="grid gap-4 sm:grid-cols-2 mt-3 text-sm text-neutral-800">
+            <div>
+              <dt class="font-bold">Photo · {photoSlot.minKB}–{photoSlot.maxKB} KB JPG</dt>
+              <dd class="mt-1">{uploadSpec.photo}</dd>
+            </div>
+            <div>
+              <dt class="font-bold">Signature · {signatureSlot.minKB}–{signatureSlot.maxKB} KB JPG</dt>
+              <dd class="mt-1">{uploadSpec.signature}</dd>
+            </div>
+          </dl>
+          <p class="mt-3 text-sm text-neutral-700">Reviewed <time datetime={preset.verifiedDate}>1 December 2026</time>.</p>
+        </div>
+      </section>
+    )}
 
     <!-- Interactive Studio Workspace -->
     <section id="studio" class="mb-16 sm:mb-20">
@@ -154,7 +187,9 @@ const faqSchema = {
           {preset.exam} Official Document Requirements
         </h2>
         <p class="text-xs sm:text-sm text-neutral-600 font-mono">
-          Strict pixel dimensions, file size constraints, and DPI headers verified from active recruitment cycles.
+          {uploadSpec
+            ? 'The table shows the dimensions and DPI the resizer exports. See the upload limits above for the official photo and signature rules.'
+            : 'Strict pixel dimensions, file size constraints, and DPI headers verified from active recruitment cycles.'}
         </p>
       </div>
 

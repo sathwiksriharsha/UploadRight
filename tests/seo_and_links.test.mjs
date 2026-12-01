@@ -141,3 +141,31 @@ test('Cloudflare Deployment Artifacts: Robots, sitemap, headers, redirects exist
   assert.ok(robotsContent.includes('Sitemap:'), 'robots.txt must declare Sitemap:');
   assert.ok(robotsContent.includes(expectedOrigin), `robots.txt must reference ${expectedOrigin}`);
 });
+
+test('Priority exam pages match verified upload ranges and use their live canonical URLs', () => {
+  const presets = JSON.parse(fs.readFileSync('src/data/presets.json', 'utf8'));
+  const sitemap = fs.readFileSync(path.join(distDir, 'sitemap-0.xml'), 'utf8');
+  const home = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+  const cases = [
+    ['jee', 10, 200, 10, 100, '2027 Information Bulletin'],
+    ['upsc', 20, 200, 20, 100, 'three times'],
+    ['ibps-po', 20, 50, 10, 20, 'CRP PO/MT-XVI']
+  ];
+  for (const [slug, pMin, pMax, sMin, sMax, detail] of cases) {
+    const { slots } = presets.find(preset => preset.slug === slug);
+    assert.deepEqual(slots.slice(0, 2).map(slot => [slot.minKB, slot.maxKB]), [[pMin, pMax], [sMin, sMax]]);
+    const html = fs.readFileSync(path.join(distDir, slug, 'index.html'), 'utf8');
+    assert.ok(html.includes('rel="canonical" href="' + expectedOrigin + '/' + slug + '/"'));
+    assert.ok(sitemap.includes('<loc>' + expectedOrigin + '/' + slug + '/</loc>'));
+    assert.ok(home.includes('href="/' + slug + '/"'));
+    assert.match(html.slice(0, html.indexOf('id="studio"')), /Photo and signature upload limits/);
+    assert.ok(html.includes(detail), slug + ' is missing the cycle or instructions');
+  }
+  const upsc = presets.find(preset => preset.slug === 'upsc');
+  assert.ok(!upsc.slots[0].defaultNameDate && !upsc.slots[0].placardDefault);
+  const redirects = fs.readFileSync(path.join(distDir, '_redirects'), 'utf8');
+  for (const [old, current] of [['jee-main-photo-resizer', 'jee'], ['upsc-photo-resizer', 'upsc']]) {
+    assert.ok(redirects.includes('/' + old + '/ /' + current + '/ 301'));
+    assert.ok(!sitemap.includes('/' + old + '/</loc>'));
+  }
+});

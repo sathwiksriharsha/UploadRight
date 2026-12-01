@@ -233,9 +233,10 @@ test('Preset Validation: Authoritative presets exist with verified citations', (
     'ssc-photo-resizer',
     'ibps-photo-signature-resizer',
     'sbi-po-clerk-photo-resizer',
-    'upsc-photo-resizer',
+    'upsc',
     'neet-photo-signature-resizer',
-    'jee-main-photo-resizer',
+    'jee',
+    'ibps-po',
     'nsdl-pan-card-photo-resizer',
     'uti-pan-card-photo-resizer'
   ];

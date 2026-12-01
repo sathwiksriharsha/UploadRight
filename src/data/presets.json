@@ -266,70 +266,6 @@
     "authority": "State Bank of India (SBI) Central Recruitment & Promotion Department Notice"
   },
   {
-    "slug": "upsc-photo-resizer",
-    "title": "UPSC Photo & Signature Resizer",
-    "shortTitle": "UPSC Photo Resizer",
-    "exam": "UPSC CSE / OTR",
-    "category": "upsc",
-    "categoryLabel": "UPSC Exams",
-    "description": "Resize your photo and signature for UPSC Civil Services, IAS, IPS, IFS, CAPF, CDS, NDA, and UPSC OTR registration. Supports name & date placard for UPSC CSE.",
-    "metaTitle": "UPSC Photo & Signature Resizer — 550×550 px, Name & Date | UploadRight",
-    "metaDescription": "Free UPSC photo resizer. Resize to 550×550px (350-1000px range), 20-300KB for UPSC CSE, IAS, IPS, OTR. Add name & date placard. Mobile-friendly.",
-    "slots": [
-      {
-        "id": "photo",
-        "label": "Square Photograph",
-        "docType": "photo",
-        "widthPx": 550,
-        "heightPx": 550,
-        "physicalSize": "5.5 × 5.5 cm",
-        "minKB": 20,
-        "maxKB": 300,
-        "dpi": 200,
-        "aspectRatio": 1,
-        "background": "Light or white plain background",
-        "notes": "UPSC requires a 1:1 SQUARE photo (350×350 to 1000×1000 px) with Candidate Name and Date of Photo printed.",
-        "defaultNameDate": true,
-        "placardDefault": true
-      },
-      {
-        "id": "signature",
-        "label": "Square Signature",
-        "docType": "signature",
-        "widthPx": 500,
-        "heightPx": 500,
-        "physicalSize": "5.0 × 5.0 cm",
-        "minKB": 20,
-        "maxKB": 300,
-        "dpi": 200,
-        "aspectRatio": 1,
-        "background": "White paper, black ink pen",
-        "notes": "UPSC requires signature in 1:1 square ratio with crisp white background.",
-        "defaultWhitener": true,
-        "whitenerDefault": true
-      }
-    ],
-    "rejectionReasons": [
-      "Photo does not include name and date placard as required",
-      "Image dimensions outside the 350–1000 px range",
-      "File size exceeds 300 KB",
-      "Photo background is not plain white or light-coloured"
-    ],
-    "faqs": [
-      {
-        "question": "What is the UPSC CSE photo size for 2026?",
-        "answer": "UPSC CSE requires a photo of 550×550 pixels (default), with an acceptable range of 350×350 to 1000×1000 px. File size must be between 20 KB and 300 KB in JPEG format. The photo must include a placard showing the candidate's name and date."
-      },
-      {
-        "question": "How do I add name and date to my UPSC photo?",
-        "answer": "UploadRight has a built-in 'Add Name & Date' feature. Simply toggle it on, enter your full name and the date of the photo, and a clean white placard strip will be automatically added to the bottom of your photo in compliant typography."
-      }
-    ],
-    "sourceUrl": "https://upsconline.nic.in/upsc/OTRP/",
-    "verifiedDate": "2026-03-01",
-    "authority": "Union Public Service Commission (UPSC) One Time Registration (OTR) Portal Rules"
-  },
-  {
     "slug": "neet-photo-signature-resizer",
     "title": "NEET UG Photo, Signature & Thumb Resizer",
     "shortTitle": "NEET UG Kit",
@@ -424,68 +360,6 @@
     "sourceUrl": "https://exams.nta.ac.in/NEET/images/neet-ug-information-bulletin.pdf",
     "verifiedDate": "2026-03-01",
     "authority": "National Testing Agency (NTA) NEET (UG) Information Bulletin Appendix"
-  },
-  {
-    "slug": "jee-main-photo-resizer",
-    "title": "JEE Main Photo & Signature Resizer",
-    "shortTitle": "JEE Main Kit",
-    "exam": "JEE Main",
-    "category": "nta",
-    "categoryLabel": "NTA Exams",
-    "description": "Resize your photo and signature for JEE Main NTA registration. Exact dimensions and KB range for hassle-free JEE Main form submission.",
-    "metaTitle": "JEE Main Photo & Signature Resizer — NTA Compliant | UploadRight",
-    "metaDescription": "Free JEE Main photo resizer. Photo 3.5×4.5cm 10-200KB, Signature 3.5×1.5cm 4-30KB. NTA-compliant JPEG. Works on mobile. 100% private.",
-    "slots": [
-      {
-        "id": "photo",
-        "label": "Photo",
-        "docType": "photo",
-        "widthPx": 500,
-        "heightPx": 643,
-        "physicalSize": "3.5 × 4.5 cm",
-        "minKB": 10,
-        "maxKB": 200,
-        "dpi": 300,
-        "aspectRatio": 0.778,
-        "background": "White background",
-        "notes": "Recent passport-size colour photograph with 80% face coverage."
-      },
-      {
-        "id": "signature",
-        "label": "Signature",
-        "docType": "signature",
-        "widthPx": 350,
-        "heightPx": 150,
-        "physicalSize": "3.5 × 1.5 cm",
-        "minKB": 4,
-        "maxKB": 30,
-        "dpi": 200,
-        "aspectRatio": 2.33,
-        "background": "White paper, black ink",
-        "notes": "Sign on white paper with black ink pen. Signature should not be in all capital letters.",
-        "whitenerDefault": true,
-        "defaultWhitener": true
-      }
-    ],
-    "rejectionReasons": [
-      "Photo file size exceeds 200 KB",
-      "Signature is below the 4 KB minimum",
-      "Photo does not have white background",
-      "Image is in PNG format instead of JPEG"
-    ],
-    "faqs": [
-      {
-        "question": "What is the JEE Main photo size requirement?",
-        "answer": "JEE Main requires a passport-size photo of 3.5×4.5 cm (approximately 500×643 px at 300 DPI). File size must be between 10 KB and 200 KB in JPEG format with a white background."
-      },
-      {
-        "question": "What is the JEE Main signature size?",
-        "answer": "JEE Main requires a signature of 3.5×1.5 cm (approximately 350×150 px). File size must be between 4 KB and 30 KB in JPEG format. Sign with black ink on white paper."
-      }
-    ],
-    "sourceUrl": "https://jeemain.nta.ac.in/images/jee-main-information-bulletin.pdf",
-    "verifiedDate": "2026-03-01",
-    "authority": "National Testing Agency (NTA) JEE (Main) Information Bulletin Appendix"
   },
   {
     "slug": "nsdl-pan-card-photo-resizer",
@@ -1283,14 +1157,14 @@
   },
   {
     "slug": "ibps-po",
-    "title": "IBPS PO Photo, Signature & Thumb Resizer 2026",
+    "title": "IBPS PO Photo and Signature Size 2026",
     "shortTitle": "IBPS PO",
     "exam": "IBPS PO",
     "category": "banking",
     "categoryLabel": "Banking Exams",
-    "description": "Resize candidate photograph, signature, left thumb impression, and handwritten declaration for IBPS Probationary Officer (CRP PO/MT).",
-    "metaTitle": "IBPS PO Photo Signature Thumb Resizer 2026 — 4-in-1 Kit | UploadRight",
-    "metaDescription": "Free IBPS PO image resizer. Photo 200×230 px 20-50 KB, Signature 140×60 px 10-20 KB, Thumb 240×240 px. 100% private.",
+    "description": "Prepare your photo, signature, thumb impression, and handwritten declaration for IBPS CRP PO/MT-XVI. The application also requires a separate live photo.",
+    "metaTitle": "IBPS PO Photo & Signature Size 2026 | UploadRight",
+    "metaDescription": "IBPS PO 2026 photo: 20–50 KB, 200 × 230 px preferred. Signature: 10–20 KB, 140 × 60 px preferred. Resize JPGs for CRP PO/MT-XVI.",
     "hasDeclaration": true,
     "slots": [
       {
@@ -1358,23 +1232,27 @@
       }
     ],
     "rejectionReasons": [
-      "Photo exceeds 50 KB or is below 20 KB",
-      "Signature signed in capital block letters",
-      "Thumb impression smudged or incomplete"
+      "Photograph file is outside 20–50 KB or signature is outside 10–20 KB.",
+      "The signature or declaration is written in block capitals.",
+      "The photo is blurry or has a dark background, or the signature is hard to read."
     ],
     "faqs": [
       {
-        "question": "What is the IBPS PO photo size?",
-        "answer": "IBPS PO requires photo dimensions of 200 × 230 px, file size between 20 KB and 50 KB in JPG format."
+        "question": "What is the IBPS PO photo size for CRP PO/MT-XVI?",
+        "answer": "The scanned JPG/JPEG photo must be 20–50 KB. IBPS prefers 200 × 230 px. Use a recent colour portrait on a light background."
       },
       {
-        "question": "Can I sign in blue ink for IBPS PO?",
-        "answer": "No. IBPS explicitly mandates black ink pen for signature on white unruled paper."
+        "question": "What is the IBPS PO signature size?",
+        "answer": "The signature must be a 10–20 KB JPG/JPEG. IBPS prefers 140 × 60 px. Sign in black ink on white paper and avoid block capitals."
+      },
+      {
+        "question": "Does the IBPS PO application also need a live photo?",
+        "answer": "Yes. Take the live image in the IBPS application using the webcam or the mobile capture option. Upload the resized photo separately."
       }
     ],
-    "sourceUrl": "https://www.ibps.in/",
-    "verifiedDate": "2026-03-01",
-    "authority": "Institute of Banking Personnel Selection (IBPS)"
+    "sourceUrl": "https://ibpsreg.ibps.in/crppoxvijun26/uploads/loadpdf.php?file=k7m5p+fQ15erzNvj0OHb09Pb2JeEcNvImGKn6KK2rL1x&t=1LHArOLA2di0yczXwNDa083LmNWypw%3D%3D",
+    "verifiedDate": "2026-12-01",
+    "authority": "IBPS CRP PO/MT-XVI upload guidelines"
   },
   {
     "slug": "ibps-clerk",
@@ -1609,78 +1487,79 @@
   },
   {
     "slug": "upsc",
-    "title": "UPSC UPSC Civil Services Resizer",
+    "title": "UPSC Civil Services Photo and Signature Size 2026",
     "shortTitle": "UPSC Civil Services",
-    "exam": "UPSC CSE / OTR",
+    "exam": "UPSC Civil Services",
     "category": "upsc",
     "categoryLabel": "UPSC Exams",
-    "description": "Resize your photo and signature for UPSC Civil Services, IAS, IPS, IFS, CAPF, CDS, NDA, and UPSC OTR registration. Supports name & date placard for UPSC CSE.",
-    "metaTitle": "UPSC Photo & Signature Resizer — 550×550 px, Name & Date | UploadRight",
-    "metaDescription": "Free UPSC photo resizer. Resize to 550×550px (350-1000px range), 20-300KB for UPSC CSE, IAS, IPS, OTR. Add name & date placard. Mobile-friendly.",
+    "description": "Prepare the two JPG files for the UPSC Civil Services Common Application Form. Take the separate live photograph in the UPSC application.",
+    "metaTitle": "UPSC Photo & Signature Size 2026 | Civil Services Resizer",
+    "metaDescription": "UPSC Civil Services photo: 20–200 KB JPG. Signature: 20–100 KB JPG, with three signatures stacked vertically. Resize both files for the CAF.",
     "slots": [
       {
         "id": "photo",
-        "label": "Square Photograph",
+        "label": "Photograph",
         "docType": "photo",
         "widthPx": 550,
         "heightPx": 550,
-        "physicalSize": "5.5 × 5.5 cm",
+        "physicalSize": "",
         "minKB": 20,
-        "maxKB": 300,
+        "maxKB": 200,
         "dpi": 200,
         "aspectRatio": 1,
-        "background": "Light or white plain background",
-        "notes": "UPSC requires a 1:1 SQUARE photo (350×350 to 1000×1000 px) with Candidate Name and Date of Photo printed.",
-        "defaultNameDate": true,
-        "placardDefault": true
+        "background": "Plain white",
+        "notes": "Use a frontal colour photo with at least 75% face coverage and both ears visible. Save as photo.jpg."
       },
       {
         "id": "signature",
-        "label": "Square Signature",
+        "label": "Triple Signature",
         "docType": "signature",
-        "widthPx": 500,
+        "widthPx": 400,
         "heightPx": 500,
-        "physicalSize": "5.0 × 5.0 cm",
+        "physicalSize": "",
         "minKB": 20,
-        "maxKB": 300,
+        "maxKB": 100,
         "dpi": 200,
-        "aspectRatio": 1,
+        "aspectRatio": 0.8,
         "background": "White paper, black ink pen",
-        "notes": "UPSC requires signature in 1:1 square ratio with crisp white background.",
+        "notes": "Crop all three signatures in one JPG. Leave a gap between signatures and save as signature.jpg.",
         "defaultWhitener": true,
         "whitenerDefault": true
       }
     ],
     "rejectionReasons": [
-      "Photo does not include name and date placard as required",
-      "Image dimensions outside the 350–1000 px range",
-      "File size exceeds 300 KB",
-      "Photo background is not plain white or light-coloured"
+      "The photo is blurry, has a dark background, or the face covers less than 75% of the frame.",
+      "The signature image does not show all three signatures stacked vertically.",
+      "The file exceeds its size limit, or the JPG filename does not match the CAF instructions."
     ],
     "faqs": [
       {
-        "question": "What is the UPSC CSE photo size for 2026?",
-        "answer": "UPSC CSE requires a photo of 550×550 pixels (default), with an acceptable range of 350×350 to 1000×1000 px. File size must be between 20 KB and 300 KB in JPEG format. The photo must include a placard showing the candidate's name and date."
+        "question": "What is the UPSC Civil Services photo size?",
+        "answer": "The CAF asks for a recent colour photo named photo.jpg, 20–200 KB, on plain white with at least 75% face coverage. The current photo guide does not state a fixed pixel size."
       },
       {
-        "question": "How do I add name and date to my UPSC photo?",
-        "answer": "UploadRight has a built-in 'Add Name & Date' feature. Simply toggle it on, enter your full name and the date of the photo, and a clean white placard strip will be automatically added to the bottom of your photo in compliant typography."
+        "question": "How do I prepare the UPSC triple signature?",
+        "answer": "Sign three times vertically in black ink on plain white paper, leaving space between signatures. Scan them together. Save signature.jpg at 20–100 KB, with width and height in the 350–500 pixel range."
+      },
+      {
+        "question": "Do I need a separate live photograph?",
+        "answer": "Yes. The UPSC Civil Services notice requires an uploaded photo and a live photo in the CAF. Take the live photo on the application portal."
       }
     ],
-    "sourceUrl": "https://upsconline.nic.in/upsc/OTRP/",
-    "verifiedDate": "2026-03-01",
-    "authority": "Union Public Service Commission (UPSC) One Time Registration (OTR) Portal Rules"
+    "sourceUrl": "https://upsconline.nic.in/caf/assets/PDF/instruction-photo-signature-upload-upsc.pdf",
+    "verifiedDate": "2026-12-01",
+    "authority": "UPSC Common Application Form upload instructions"
   },
   {
     "slug": "ibps",
-    "title": "IBPS Photo, Signature, Thumb & Declaration Resizer",
+    "title": "IBPS Image Resizer for Banking Exams",
     "shortTitle": "IBPS Exams",
     "exam": "IBPS",
     "category": "banking",
     "categoryLabel": "Banking Exams",
-    "description": "Complete 4-in-1 resizer kit for IBPS PO, Clerk, SO, and RRB exams. Photo, signature, left thumb impression, and handwritten declaration — all in one session.",
-    "metaTitle": "IBPS Photo Signature Thumb Declaration Resizer — 4-in-1 Kit | UploadRight",
-    "metaDescription": "Free IBPS 4-in-1 image resizer. Photo 200×230px 20-50KB, Signature 140×60px 10-20KB, Thumb 240×240px, Declaration 800×400px. Works on mobile.",
+    "description": "Use these common IBPS presets for banking recruitment. Check the notice for your exam and cycle before submitting.",
+    "metaTitle": "IBPS Image Resizer for Banking Exams | UploadRight",
+    "metaDescription": "Prepare common IBPS photo, signature, thumb impression and declaration files. Check the notice for your specific banking recruitment cycle.",
     "hasDeclaration": true,
     "slots": [
       {
@@ -1748,28 +1627,18 @@
       }
     ],
     "rejectionReasons": [
-      "Photo dimensions are not exactly 200×230 pixels",
-      "Signature file size below 10 KB (too small after compression)",
-      "Thumb impression background is grey instead of clean white",
-      "Declaration text is illegible or image is too dark"
+      "The file is outside the limits in your recruitment notice.",
+      "The signature or declaration is illegible or written in block capitals."
     ],
     "faqs": [
       {
-        "question": "What are the IBPS photo and signature size requirements for 2026?",
-        "answer": "IBPS requires: Photo — 200×230 px, 20–50 KB; Signature — 140×60 px, 10–20 KB; Left Thumb — 240×240 px, 20–50 KB; Handwritten Declaration — 800×400 px, 50–100 KB. All in JPEG format."
-      },
-      {
-        "question": "What should I write in the IBPS handwritten declaration?",
-        "answer": "The IBPS declaration text reads: 'I, [Your Name], hereby declare that all the particulars furnished by me in the application form are true and correct to the best of my knowledge and belief.' Use UploadRight's 1-click copy feature to get the exact official text."
-      },
-      {
-        "question": "How do I fix a dark signature photo for IBPS?",
-        "answer": "Use UploadRight's 'Whiten Paper & Sharpen Ink' feature. It automatically converts grey paper backgrounds to pure white while enhancing ink contrast, making your signature crystal clear for portal acceptance."
+        "question": "Do all IBPS exams use the same upload requirements?",
+        "answer": "Use the upload guidance for your specific recruitment and cycle. These presets are a starting point for preparing photos, signatures, thumb impressions and declarations."
       }
     ],
-    "sourceUrl": "https://www.ibps.in/wp-content/uploads/Notification_CRP_PO_MT_XV.pdf",
-    "verifiedDate": "2026-03-01",
-    "authority": "Institute of Banking Personnel Selection (IBPS) Common Recruitment Process Bulletin"
+    "sourceUrl": "https://www.ibps.in/index.php/faq/",
+    "verifiedDate": "2026-12-01",
+    "authority": "IBPS recruitment FAQs"
   },
   {
     "slug": "neet",
@@ -1869,14 +1738,14 @@
   },
   {
     "slug": "jee",
-    "title": "JEE Main JEE Main Resizer",
+    "title": "JEE Main 2027 Photo and Signature Size",
     "shortTitle": "JEE Main",
     "exam": "JEE Main",
     "category": "nta",
     "categoryLabel": "NTA Exams",
-    "description": "Resize your photo and signature for JEE Main NTA registration. Exact dimensions and KB range for hassle-free JEE Main form submission.",
-    "metaTitle": "JEE Main Photo & Signature Resizer — NTA Compliant | UploadRight",
-    "metaDescription": "Free JEE Main photo resizer. Photo 3.5×4.5cm 10-200KB, Signature 3.5×1.5cm 4-30KB. NTA-compliant JPEG. Works on mobile. 100% private.",
+    "description": "Resize your JEE Main photograph and signature to JPG in your browser. The NTA also asks you to take a separate live photo in the application form.",
+    "metaTitle": "JEE Main Photo & Signature Size 2027 | UploadRight",
+    "metaDescription": "JEE Main 2027 photo size: 10–200 KB JPG. Signature size: 10–100 KB JPG. Resize both online and see the NTA rules for live photo capture.",
     "slots": [
       {
         "id": "photo",
@@ -1884,13 +1753,13 @@
         "docType": "photo",
         "widthPx": 500,
         "heightPx": 643,
-        "physicalSize": "3.5 × 4.5 cm",
+        "physicalSize": "",
         "minKB": 10,
         "maxKB": 200,
         "dpi": 300,
         "aspectRatio": 0.778,
         "background": "White background",
-        "notes": "Recent passport-size colour photograph with 80% face coverage."
+        "notes": "Recent passport-style colour photo against white. Show about 80% of the frame as face, with ears visible and no mask."
       },
       {
         "id": "signature",
@@ -1898,36 +1767,39 @@
         "docType": "signature",
         "widthPx": 350,
         "heightPx": 150,
-        "physicalSize": "3.5 × 1.5 cm",
-        "minKB": 4,
-        "maxKB": 30,
+        "physicalSize": "",
+        "minKB": 10,
+        "maxKB": 100,
         "dpi": 200,
         "aspectRatio": 2.33,
         "background": "White paper, black ink",
-        "notes": "Sign on white paper with black ink pen. Signature should not be in all capital letters.",
+        "notes": "Upload a clear, legible JPG or JPEG of your own signature.",
         "whitenerDefault": true,
         "defaultWhitener": true
       }
     ],
     "rejectionReasons": [
-      "Photo file size exceeds 200 KB",
-      "Signature is below the 4 KB minimum",
-      "Photo does not have white background",
-      "Image is in PNG format instead of JPEG"
+      "Photograph is outside 10–200 KB or signature is outside 10–100 KB.",
+      "The photo has a nonwhite background, hidden ears, or insufficient face coverage.",
+      "The photograph or signature is blurry or saved in a format other than JPG/JPEG."
     ],
     "faqs": [
       {
-        "question": "What is the JEE Main photo size requirement?",
-        "answer": "JEE Main requires a passport-size photo of 3.5×4.5 cm (approximately 500×643 px at 300 DPI). File size must be between 10 KB and 200 KB in JPEG format with a white background."
+        "question": "What photo size does NTA ask for in JEE Main 2027?",
+        "answer": "Upload a recent passport-style colour JPG/JPEG of 10–200 KB. Use a white background and show about 80% face coverage with both ears visible and no mask."
       },
       {
-        "question": "What is the JEE Main signature size?",
-        "answer": "JEE Main requires a signature of 3.5×1.5 cm (approximately 350×150 px). File size must be between 4 KB and 30 KB in JPEG format. Sign with black ink on white paper."
+        "question": "What is the JEE Main 2027 signature size?",
+        "answer": "Upload a clear JPG/JPEG signature between 10 KB and 100 KB. The NTA bulletin gives a file-size range and does not specify exact signature pixels."
+      },
+      {
+        "question": "Can I use my resized file for the live photo?",
+        "answer": "Upload the resized file as your scanned photograph. Take the separate live photo inside the NTA application using the camera or the QR option offered there."
       }
     ],
-    "sourceUrl": "https://jeemain.nta.ac.in/images/jee-main-information-bulletin.pdf",
-    "verifiedDate": "2026-03-01",
-    "authority": "National Testing Agency (NTA) JEE (Main) Information Bulletin Appendix"
+    "sourceUrl": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/202610241890224107.pdf#page=9",
+    "verifiedDate": "2026-12-01",
+    "authority": "NTA JEE Main 2027 Information Bulletin"
   },
   {
     "slug": "ctet",

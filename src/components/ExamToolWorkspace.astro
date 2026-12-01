@@ -2102,11 +2102,10 @@ const allPresetsJson = JSON.stringify(presets);
       else if (initialModeProp === 'image-resizer') prefix = 'image-resized';
       else if (isCustomSizeActive || initialModeProp === 'custom') prefix = 'custom-resized';
 
-      const safeFilename = generateFilename(
-        prefix,
-        slotId,
-        result.blob.size
-      );
+      const useUpscFilename = prefix === 'upsc' && (slotId === 'photo' || slotId === 'signature');
+      const safeFilename = useUpscFilename
+        ? slotId + '.jpg'
+        : generateFilename(prefix, slotId, result.blob.size);
       lastProcessedResult = { blob: result.blob, filename: safeFilename };
       if (downloadBtnText) downloadBtnText.textContent = `Download ${safeFilename} (${actualKB} KB)`;
       if (resultFilenameDisplay) {

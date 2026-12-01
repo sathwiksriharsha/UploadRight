@@ -12,7 +12,7 @@ interface Props {
 
 const { title, description, canonicalSlug = '', jsonLd = [], examName, category } = Astro.props;
 const siteUrl = (Astro.site ? Astro.site.toString() : (process.env.PUBLIC_SITE_URL || 'https://uploadright.pages.dev')).replace(/\/$/, '');
-const canonicalUrl = `${siteUrl}/${canonicalSlug}`.replace(/\/$/, '') || siteUrl;
+const canonicalUrl = canonicalSlug ? `${siteUrl}/${canonicalSlug}` : siteUrl;
 
 // Build breadcrumb JSON-LD
 const breadcrumbItems: any[] = [
