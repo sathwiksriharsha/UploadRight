@@ -27,6 +27,8 @@ const prioritySpecs: Record<string, { photo: string; signature: string }> = {
 const uploadSpec = prioritySpecs[preset.slug];
 const photoSlot = preset.slots.find(slot => slot.id === 'photo');
 const signatureSlot = preset.slots.find(slot => slot.id === 'signature');
+const referenceCycle = preset.referenceCycle;
+const isGenericSscGuide = preset.slug === 'ssc-photo-resizer';
 
 // Determine declaration text if applicable
 let declarationData: { title: string; text: string; instructions: string[] } | null = null;
@@ -97,7 +99,7 @@ const faqSchema = {
         <div class="pt-1 flex items-center gap-3 flex-wrap">
           <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#dceeb1] border border-black/10 text-xs font-mono font-bold text-black shadow-xs">
             <span class="w-2 h-2 rounded-full bg-[#1ea64a]"></span>
-            <span>Verified: {preset.authority}</span>
+            <span>{referenceCycle ? `Reference: ${referenceCycle} SSC GD notice` : isGenericSscGuide ? 'Generic resizer: check your exam notice' : `Verified: ${preset.authority}`}</span>
           </span>
           <a
             href={preset.sourceUrl}
@@ -105,7 +107,7 @@ const faqSchema = {
             rel="noopener noreferrer"
             class="text-xs font-mono font-bold text-black hover:underline flex items-center gap-1"
           >
-            <span>{uploadSpec ? preset.authority : "Official Portal Notice"}</span>
+            <span>{referenceCycle ? `Official ${referenceCycle} Notice · Annexure I` : isGenericSscGuide ? 'Example SSC Notice (CGL 2025)' : uploadSpec ? preset.authority : 'Official Portal Notice'}</span>
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
           </a>
         </div>
@@ -135,6 +137,22 @@ const faqSchema = {
           <p class="mt-3 text-sm text-neutral-700">Reviewed <time datetime={preset.verifiedDate}>1 December 2026</time>.</p>
         </div>
       </section>
+    )}
+
+    {referenceCycle && (
+      <aside class="max-w-6xl mx-auto px-4 sm:px-6 mb-6" aria-label="SSC GD application guidance">
+        <p class="rounded-xl border border-neutral-300 bg-neutral-50 p-4 text-sm text-neutral-800">
+          <strong>2026 cycle reference only.</strong> Take your live photo in the SSC application, not in UploadRight.
+          Use the tool below for the signature only. Check the
+          <a href="https://ssc.gov.in/home/notice-board" class="underline">SSC notice board</a>
+          for the requirements of your application cycle.
+        </p>
+      </aside>
+    )}
+    {isGenericSscGuide && (
+      <p class="max-w-6xl mx-auto px-4 sm:px-6 mb-6 text-sm">
+        Applying for GD? Use the <a href="/ssc-gd/" class="underline">SSC GD live-photo and signature guide</a> instead.
+      </p>
     )}
 
     <!-- Interactive Studio Workspace -->
@@ -184,12 +202,16 @@ const faqSchema = {
     <section class="max-w-6xl mx-auto px-4 sm:px-6 mb-16 space-y-6">
       <div class="space-y-1">
         <h2 class="text-xl sm:text-2xl font-black text-black tracking-tight">
-          {preset.exam} Official Document Requirements
+          {preset.exam} {referenceCycle ? `${referenceCycle} Signature Reference` : isGenericSscGuide ? 'Generic Resizer Settings' : 'Official Document Requirements'}
         </h2>
         <p class="text-xs sm:text-sm text-neutral-600 font-mono">
-          {uploadSpec
-            ? 'The table shows the dimensions and DPI the resizer exports. See the upload limits above for the official photo and signature rules.'
-            : 'Strict pixel dimensions, file size constraints, and DPI headers verified from active recruitment cycles.'}
+          {referenceCycle
+            ? 'Signature settings from the 2026 notice. The pixel size is derived from its approximate dimensions and DPI.'
+            : isGenericSscGuide
+              ? 'These are tool settings, not requirements that apply to every SSC exam.'
+              : uploadSpec
+                ? 'The table shows the dimensions and DPI the resizer exports. See the upload limits above for the official photo and signature rules.'
+                : 'Strict pixel dimensions, file size constraints, and DPI headers verified from active recruitment cycles.'}
         </p>
       </div>
 

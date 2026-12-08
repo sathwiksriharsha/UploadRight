@@ -6,9 +6,9 @@
     "exam": "SSC",
     "category": "ssc",
     "categoryLabel": "SSC Exams",
-    "description": "Resize your photo and signature for SSC CGL, CHSL, MTS, GD, CPO, and Stenographer exams. Exact pixel dimensions, KB size, and DPI — accepted on ssc.gov.in every time.",
+    "description": "Resize an image to the settings below only if your exam notice calls for them. SSC requirements vary by exam and cycle. For SSC GD, use the separate cycle-specific guide.",
     "metaTitle": "SSC Photo & Signature Resizer — 3.5×4.5 cm, 20–50 KB, 200 DPI | UploadRight",
-    "metaDescription": "Free online SSC photo resizer. Resize to 276×354 px (3.5×4.5 cm), 20–50 KB, 200 DPI for SSC CGL, CHSL, MTS, GD, CPO. Works on mobile. 100% private.",
+    "metaDescription": "Generic SSC image resizing tool. Check your exam notice before using these photo or signature settings. See the separate SSC GD guide for its live-photo workflow.",
     "slots": [
       {
         "id": "photo",
@@ -30,7 +30,7 @@
         "docType": "signature",
         "widthPx": 140,
         "heightPx": 60,
-        "physicalSize": "4.0 × 2.0 cm",
+        "physicalSize": "Approx. 1.78 × 0.76 cm",
         "minKB": 10,
         "maxKB": 20,
         "dpi": 200,
@@ -42,31 +42,24 @@
       }
     ],
     "rejectionReasons": [
-      "Photo file size exceeds 50 KB or is below 20 KB",
-      "Signature background appears grey or shadowy instead of white",
-      "Image dimensions do not match 276×354 px exactly",
-      "JPEG file is corrupted due to improper byte padding"
+      "Using this generic preset without checking the exam and cycle notice.",
+      "Uploading a prepared photo when your application requires live capture."
     ],
     "faqs": [
       {
-        "question": "What is the exact photo size for SSC exams in 2026?",
-        "answer": "SSC requires a passport-size photo of 3.5 × 4.5 cm, which equals 276 × 354 pixels at 200 DPI. The file size must be strictly between 20 KB and 50 KB in JPEG format."
+        "question": "Do these settings apply to every SSC exam?",
+        "answer": "No. Use these dimensions only if they match the notice for your specific exam and cycle. Some applications, including SSC GD 2026, capture the photograph live."
       },
       {
-        "question": "What is the SSC signature size requirement?",
-        "answer": "SSC requires a signature image of 4.0 × 2.0 cm, which equals 140 × 60 pixels at 200 DPI. The file must be between 10 KB and 20 KB in JPEG format, signed in black ink on white paper."
+        "question": "Where are the SSC GD instructions?",
+        "answer": "Use the dedicated SSC GD guide for the 2026 live photo and signature reference. Check the current SSC notice before applying."
       },
       {
-        "question": "My SSC photo keeps getting rejected. What should I do?",
-        "answer": "Common rejection reasons include: wrong pixel dimensions, file size outside the 20–50 KB range, grey background instead of white, or corrupted JPEG. Use UploadRight to resize to exact specifications with proper DPI embedding and valid JPEG compression."
-      },
-      {
-        "question": "Can I use UploadRight on my phone for SSC photo resize?",
-        "answer": "Yes! UploadRight is fully mobile-optimized. You can upload a photo from your gallery, take a new photo with your camera, or even try our sample photo — all processing happens on your device privately."
+        "question": "Can I resize an image privately on my phone?",
+        "answer": "Yes. UploadRight processes images on your device. This does not replace live capture where the application requires it."
       }
     ],
     "sourceUrl": "https://ssc.gov.in/api/attachment/uploads/docContent/Notice_CGL_2025_Final.pdf",
-    "verifiedDate": "2026-03-01",
     "authority": "Staff Selection Commission (SSC) Official Examination Notice & Guidelines"
   },
   {
@@ -1096,64 +1089,53 @@
   },
   {
     "slug": "ssc-gd",
-    "title": "SSC GD Constable Photo & Signature Resizer 2026",
+    "title": "SSC GD Constable Signature Resizer | 2026 reference",
     "shortTitle": "SSC GD",
     "exam": "SSC GD",
     "category": "ssc",
     "categoryLabel": "SSC Exams",
-    "description": "Resize your photo and signature for SSC GD Constable (CAPF, SSF, Rifleman GD) online application.",
-    "metaTitle": "SSC GD Constable Photo & Signature Resizer — 20–50 KB | UploadRight",
-    "metaDescription": "Free online SSC GD photo and signature resizer. Photo 20–50 KB, Signature 10–20 KB, 200 DPI. 100% private in-browser.",
+    "description": "For the 2026 exam, SSC captured the portrait live in its application. This tool only formats the signature. Check the latest SSC GD notice before using it for another cycle.",
+    "metaTitle": "SSC GD Signature Resizer (2026 Reference) | UploadRight",
+    "metaDescription": "SSC GD 2026 reference: capture your portrait live in the SSC application and resize your signature to a 10–20 KB JPEG at 300 DPI. Confirm newer cycles with SSC.",
     "slots": [
       {
-        "id": "photo",
-        "label": "GD Photo",
-        "docType": "photo",
-        "widthPx": 276,
-        "heightPx": 354,
-        "physicalSize": "3.5 × 4.5 cm",
-        "minKB": 20,
-        "maxKB": 50,
-        "dpi": 200,
-        "aspectRatio": 0.78,
-        "background": "Light plain background",
-        "notes": "Recent passport photo with frontal view. 20–50 KB."
-      },
-      {
         "id": "signature",
-        "label": "GD Signature",
+        "label": "GD Signature (2026)",
         "docType": "signature",
-        "widthPx": 140,
-        "heightPx": 60,
-        "physicalSize": "4.0 × 2.0 cm",
+        "widthPx": 709,
+        "heightPx": 236,
+        "physicalSize": "Approx. 6 × 2 cm",
         "minKB": 10,
         "maxKB": 20,
-        "dpi": 200,
-        "aspectRatio": 2.33,
+        "dpi": 300,
+        "aspectRatio": 3.0042372881355934,
         "background": "White paper, black ink",
-        "notes": "Sign in black ink on white unruled paper. 10–20 KB.",
+        "notes": "2026 reference: JPEG, 10–20 KB, approximately 6 × 2 cm at 300 DPI. The pixel dimensions are calculated by UploadRight. Use a clear, horizontal signature.",
         "whitenerDefault": true,
         "defaultWhitener": true
       }
     ],
     "rejectionReasons": [
-      "File size exceeds 50 KB",
-      "Signature background is dark grey",
-      "Face tilted or eyes closed"
+      "Signature outside the 10–20 KB file-size range.",
+      "Signature is blurred, too small, or not horizontal."
     ],
     "faqs": [
       {
-        "question": "What is the SSC GD Constable photo size?",
-        "answer": "SSC GD Constable photo must be 276 × 354 px (3.5 × 4.5 cm) between 20 KB and 50 KB."
+        "question": "Do I upload a passport photo for SSC GD?",
+        "answer": "The 2026 SSC GD application captured a live photograph. Follow the photo instructions in the SSC portal for your cycle instead of preparing an UploadRight photo file."
       },
       {
-        "question": "What is the SSC GD signature size?",
-        "answer": "SSC GD signature must be 140 × 60 px between 10 KB and 20 KB in JPG format."
+        "question": "What signature did SSC GD 2026 require?",
+        "answer": "Annexure I specified a 10–20 KB JPG/JPEG, approximately 6 × 2 cm at 300 DPI. This tool targets 709 × 236 pixels, rounded from those measurements."
+      },
+      {
+        "question": "Can I use this for the 2027 cycle?",
+        "answer": "This is a 2026 reference, not a verified 2027 preset. Check the latest SSC GD application notice before submitting."
       }
     ],
-    "sourceUrl": "https://ssc.gov.in/",
-    "verifiedDate": "2026-03-01",
-    "authority": "Staff Selection Commission (SSC)"
+    "sourceUrl": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CTGD_2026.pdf#page=48",
+    "authority": "Staff Selection Commission (SSC)",
+    "referenceCycle": 2026
   },
   {
     "slug": "ibps-po",

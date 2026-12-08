@@ -169,3 +169,16 @@ test('Priority exam pages match verified upload ranges and use their live canoni
     assert.ok(!sitemap.includes('/' + old + '/</loc>'));
   }
 });
+
+test('SSC GD page labels the 2026 cycle and offers only signature preparation', () => {
+  const gd = fs.readFileSync(path.join(distDir, 'ssc-gd', 'index.html'), 'utf-8');
+  assert.match(gd, /2026 cycle reference only/);
+  assert.match(gd, /Take your live photo in the SSC application/);
+  assert.match(gd, /Notice_of_CTGD_2026\.pdf#page=48/);
+  assert.match(gd, /id="spec-dimensions"[^>]*>709×236 px/);
+  assert.match(gd, /id="spec-dpi"[^>]*>JPG · 300 DPI/);
+  assert.doesNotMatch(gd, /id="(?:btn-camera|btn-sample|top-tab-namedate)"/);
+  const generic = fs.readFileSync(path.join(distDir, 'ssc-photo-resizer', 'index.html'), 'utf-8');
+  assert.match(generic, /href="\/ssc-gd\/"/);
+  assert.match(generic, /not requirements that apply to every SSC exam/);
+});

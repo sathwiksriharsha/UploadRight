@@ -21,7 +21,7 @@ import presets from '../data/presets.json';
     <!-- 4-column responsive grid -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
       {presets.map((preset) => {
-        const photoSlot = preset.slots.find(s => s.docType === 'photo') || preset.slots[0];
+        const photoSlot = preset.slots.find(s => s.docType === 'photo');
         const signatureSlot = preset.slots.find(s => s.docType === 'signature');
         
         return (
@@ -50,10 +50,10 @@ import presets from '../data/presets.json';
 
               <!-- Technical specs preview in Geist Mono -->
               <div class="pt-2 border-t border-[#D9D9DE] space-y-1.5 text-[11px] font-mono text-[#626274]">
-                <div class="flex justify-between">
+                {photoSlot && <div class="flex justify-between">
                   <span>Photo:</span>
                   <span class="font-semibold text-[#101013]">{photoSlot.widthPx}×{photoSlot.heightPx} px ({photoSlot.minKB}–{photoSlot.maxKB} KB)</span>
-                </div>
+                </div>}
                 {signatureSlot && (
                   <div class="flex justify-between">
                     <span>Signature:</span>
@@ -62,7 +62,7 @@ import presets from '../data/presets.json';
                 )}
                 <div class="flex justify-between text-[10px]">
                   <span>Resolution:</span>
-                  <span class="text-[#0062FF] font-semibold">{photoSlot.dpi} DPI JFIF</span>
+                  <span class="text-[#0062FF] font-semibold">{(photoSlot || preset.slots[0]).dpi} DPI JFIF</span>
                 </div>
               </div>
             </div>

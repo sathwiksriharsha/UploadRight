@@ -245,7 +245,7 @@ test('Preset Validation: Authoritative presets exist with verified citations', (
     const preset = presets.find(p => p.slug === slug);
     assert.ok(preset, `Preset ${slug} must be present`);
     assert.ok(preset.sourceUrl && preset.sourceUrl.startsWith('http'), `${slug} must have a valid sourceUrl`);
-    assert.ok(preset.verifiedDate, `${slug} must have a verifiedDate`);
+    assert.ok(preset.verifiedDate || slug === 'ssc-photo-resizer', `${slug} must have a verifiedDate unless it is a generic tool`);
     assert.ok(preset.authority, `${slug} must have an authoritative governing body`);
     assert.ok(preset.slots && preset.slots.length >= 2, `${slug} must define at least photo & signature slots`);
 
@@ -380,4 +380,15 @@ test('Exam-Specific Multi-Slot Bundles & DPI Verification', () => {
   assert.ok(uppsc.slots[0].defaultNameDate, true, 'UPPSC photo must auto-enable name/date placard');
   const tnpsc = presets.find(x => x.slug === 'tnpsc');
   assert.ok(tnpsc.slots[0].defaultNameDate, true, 'TNPSC photo must auto-enable name/date placard');
+});
+
+test('SSC GD keeps the dated, signature-only reference with derived dimensions', () => {
+  const gd = presets.find(p => p.slug === 'ssc-gd');
+  assert.equal(gd.referenceCycle, 2026);
+  assert.match(gd.sourceUrl, /Notice_of_CTGD_2026\.pdf#page=48$/);
+  assert.equal(gd.slots.length, 1);
+  const { docType, widthPx, heightPx, minKB, maxKB, dpi } = gd.slots[0];
+  assert.deepEqual({ docType, widthPx, heightPx, minKB, maxKB, dpi }, {
+    docType: 'signature', widthPx: 709, heightPx: 236, minKB: 10, maxKB: 20, dpi: 300,
+  });
 });

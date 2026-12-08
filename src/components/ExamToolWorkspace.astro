@@ -39,6 +39,7 @@ const isGeneric = [
 
 // Normalise active preset
 const initialPreset = presets.find(p => p.slug === activePresetSlug) || presets[0];
+const signatureReferenceOnly = Boolean(initialPreset.referenceCycle);
 const allPresetsJson = JSON.stringify(presets);
 ---
 
@@ -49,10 +50,11 @@ const allPresetsJson = JSON.stringify(presets);
   data-active-slug={activePresetSlug}
   data-initial-slot-index={initialSlotIndex}
   data-initial-mode={initialMode}
+  data-signature-reference-only={signatureReferenceOnly ? 'true' : 'false'}
   data-show-face-guide={showFaceGuide ? 'true' : 'false'}
 >
   <!-- Top Center Mode Selector (Only on homepage or exam presets / placard) -->
-  {!isGeneric && (
+  {!isGeneric && !signatureReferenceOnly && (
     <div class="flex items-center justify-center mb-6">
       <div class="inline-flex p-1 bg-[#f0f0ee] border-2 border-[#e6e6e6] rounded-full shadow-inner gap-1">
         <button
@@ -723,7 +725,7 @@ const allPresetsJson = JSON.stringify(presets);
 
           <div class="space-y-1.5 max-w-sm">
             <p id="upload-headline" class="text-base sm:text-lg font-bold text-black">
-              Drop photo or signature here
+              {signatureReferenceOnly ? 'Drop signature here' : 'Drop photo or signature here'}
             </p>
             <p class="text-xs text-neutral-500 leading-relaxed">
               Supports JPG, PNG, WEBP, HEIC up to 25 MB · Instant client-side RAM execution
@@ -742,16 +744,16 @@ const allPresetsJson = JSON.stringify(presets);
 
         <!-- Quick Sample Specimen & Camera Row -->
         <div class="flex items-center justify-center gap-3 pt-1 flex-wrap">
-          <button id="btn-sample" type="button" class="px-4 py-1.5 rounded-full bg-[#f7f7f5] hover:bg-black hover:text-white border border-[#e6e6e6] text-xs font-semibold text-black transition-colors cursor-pointer flex items-center gap-1.5">
+          {!signatureReferenceOnly && <button id="btn-sample" type="button" class="px-4 py-1.5 rounded-full bg-[#f7f7f5] hover:bg-black hover:text-white border border-[#e6e6e6] text-xs font-semibold text-black transition-colors cursor-pointer flex items-center gap-1.5">
             <span>🧪 Try Sample Photo</span>
-          </button>
+          </button>}
           <button id="btn-sample-sig" type="button" class="px-4 py-1.5 rounded-full bg-[#f7f7f5] hover:bg-black hover:text-white border border-[#e6e6e6] text-xs font-semibold text-black transition-colors cursor-pointer flex items-center gap-1.5">
             <span>✍️ Try Sample Signature</span>
           </button>
-          <button id="btn-camera" type="button" class="px-4 py-1.5 rounded-full bg-[#f7f7f5] hover:bg-black hover:text-white border border-[#e6e6e6] text-xs font-semibold text-black transition-colors cursor-pointer flex items-center gap-1.5">
+          {!signatureReferenceOnly && <button id="btn-camera" type="button" class="px-4 py-1.5 rounded-full bg-[#f7f7f5] hover:bg-black hover:text-white border border-[#e6e6e6] text-xs font-semibold text-black transition-colors cursor-pointer flex items-center gap-1.5">
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
             <span>Live Camera</span>
-          </button>
+          </button>}
         </div>
       </div>
 
@@ -999,8 +1001,9 @@ const allPresetsJson = JSON.stringify(presets);
   const paramDoc = urlParams.get('document');
   const paramDate = urlParams.get('date');
 
+  const signatureReferenceOnly = root.dataset.signatureReferenceOnly === 'true';
   let activeSlug = root.dataset.activeSlug || allPresets[0].slug;
-  if (paramExam) {
+  if (paramExam && !signatureReferenceOnly) {
     const matched = allPresets.find((p: any) => p.slug === paramExam || p.slug.startsWith(paramExam));
     if (matched) activeSlug = matched.slug;
   }
@@ -1017,7 +1020,7 @@ const allPresetsJson = JSON.stringify(presets);
 
   let initialModeProp = root.dataset.initialMode || 'preset';
   let isGeneric = ['image-resizer', 'photo-resizer', 'signature-resizer', 'signature-compressor', 'whitener', 'custom', 'compressor'].includes(initialModeProp);
-  let topMode: 'resizer' | 'namedate' = (initialModeProp === 'placard' || paramDate === 'true') ? 'namedate' : 'resizer';
+  let topMode: 'resizer' | 'namedate' = (initialModeProp === 'placard' || (paramDate === 'true' && !signatureReferenceOnly)) ? 'namedate' : 'resizer';
   let isCustomSizeActive = initialModeProp === 'custom';
 
   let cropper: Cropper | null = null;
@@ -1196,7 +1199,7 @@ const allPresetsJson = JSON.stringify(presets);
       if (panelResizerMode) panelResizerMode.classList.remove('hidden');
       if (panelNamedateMode) panelNamedateMode.classList.add('hidden');
       if (step1Subtitle) step1Subtitle.textContent = 'Exam & Doc Type';
-      if (uploadHeadline) uploadHeadline.textContent = 'Drop photo or signature here';
+      if (uploadHeadline) uploadHeadline.textContent = signatureReferenceOnly ? 'Drop signature here' : 'Drop photo or signature here';
       if (btnApplyCropText) btnApplyCropText.textContent = 'Apply & Optimize';
     }
   }
@@ -2042,7 +2045,9 @@ const allPresetsJson = JSON.stringify(presets);
         targetWidth = slot.widthPx;
         targetHeight = slot.heightPx;
         minKB = slot.minKB;
-        maxKB = slot.maxKB;
+        // Stay under the stricter decimal KB maximum for the dated reference.
+        // The image engine interprets its size fields as multiples of 1024 bytes.
+        maxKB = activePreset.referenceCycle ? slot.maxKB * 1000 / 1024 : slot.maxKB;
         dpi = slot.dpi;
         padWhite = false;
         slotId = slot.id;
@@ -2079,6 +2084,10 @@ const allPresetsJson = JSON.stringify(presets);
 
       const result = await processImage(croppedCanvas, options);
       if (requestId !== currentRequestId) return;
+      if (signatureReferenceOnly && !result.passesValidation) {
+        URL.revokeObjectURL(result.url);
+        throw new Error('The signature could not meet the reference settings. Crop to the signature on a plain background and try again.');
+      }
 
       const outputUrl = URL.createObjectURL(result.blob);
       if (processedImage) processedImage.src = outputUrl;
@@ -2105,7 +2114,7 @@ const allPresetsJson = JSON.stringify(presets);
       const useUpscFilename = prefix === 'upsc' && (slotId === 'photo' || slotId === 'signature');
       const safeFilename = useUpscFilename
         ? slotId + '.jpg'
-        : generateFilename(prefix, slotId, result.blob.size);
+        : generateFilename(prefix, slotId, signatureReferenceOnly ? result.sizeKB : result.blob.size);
       lastProcessedResult = { blob: result.blob, filename: safeFilename };
       if (downloadBtnText) downloadBtnText.textContent = `Download ${safeFilename} (${actualKB} KB)`;
       if (resultFilenameDisplay) {
